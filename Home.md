@@ -13,6 +13,7 @@ Soknadsmottaker will serialize the given data into Avro format and put it on a K
 
 Once there is an event on the Kafka topic, soknadsarkiverer will pick it up. It will query soknadsfillager for the files belonging to the metadata through a `GET` request. It will then send the documents and data to Joark through a `POST` request. If this succeeds, it will send a `DELETE` request to soknadsfillager so that the files are removed from its database. Should soknadsarkiverer fail to perform any of its tasks, it will retry multiple times with increasing delay. If it is unable to archive after a certain amount of tries, the failing event will have to be manually inspected.
 
+![UML diagram of the flow](https://raw.githubusercontent.com/navikt/archiving-infrastructure/master/docs/uml.png)
 
 ## Components and repos
 The archival systems are spread over three applications and an additional three repos.
