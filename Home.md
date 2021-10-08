@@ -2,18 +2,18 @@
 ## Background
 When a user applies for a benefit (_sender inn en søknad_), one or more documents are sent in to NAV. This text describes the archival systems responsible for taking the users documents and putting them in NAV's archive (**Joark**), where a case worker (_saksbehandler_) will pick it up.
 
-The responsibility for creating the documents itself is carried out by external systems. There are three archival systems that perform the task of archiving the documents in Joark: **soknadsmottaker**, **soknadsarkiverer** and **soknadsfillager**.
+The responsibility for creating the documents itself is carried out by external systems. There are three archival systems that perform the task of archiving the documents in Joark: **Soknadsmottaker**, **Soknadsarkiverer** and **Soknadsfillager**.
 
 ![Diagram of the architecture](https://raw.githubusercontent.com/navikt/archiving-infrastructure/main/docs/arkivering.png)
 
 ## Flow
-When a user wants to send in their documents, the external systems (that the user interacts with) are responsible for sending all documents to soknadsfillager through a `POST` request. Soknadsfillager will put the documents in its database. Once all documents are in soknadsfillager, the external systems must call soknadsmottaker using a `POST` request, where the request body consists of a few metadata fields.
+When a user wants to send in their documents, the external systems (that the user interacts with) are responsible for sending all documents to Soknadsfillager through a `POST` request. Soknadsfillager will put the documents in its database. Once all documents are in Soknadsfillager, the external systems must call Soknadsmottaker using a `POST` request, where the request body consists of a few metadata fields.
 
-Soknadsmottaker will serialize the given data into Avro format and put it on a Kafka topic. It uses the schema definitions in the repo soknadarkiv-schema for this. The rationale for going though a Kafka topic is that it allows decoupling between the Joark archive and systems that the user interacts with. Thus Joark can be down without preventing the user from sending their documents in. The documents that the user sends in can potentially be quite large, which Kafka is not suited for handling. Thus, only the metadata is put on the Kafka topic, while the files themselves are handled by the application soknadsfillager.
+Soknadsmottaker will serialize the given data into Avro format and put it on a Kafka topic. It uses the schema definitions in the repo soknadarkiv-schema for this. The rationale for going though a Kafka topic is that it allows decoupling between the Joark archive and systems that the user interacts with. Thus Joark can be down without preventing the user from sending their documents in. The documents that the user sends in can potentially be quite large, which Kafka is not suited for handling. Thus, only the metadata is put on the Kafka topic, while the files themselves are handled by the application Soknadsfillager.
 
-Once there is an event on the Kafka topic, soknadsarkiverer will pick it up. It will query soknadsfillager for the files belonging to the metadata through a `GET` request. It will then send the documents and data to Joark through a `POST` request. If this succeeds, it will send a `DELETE` request to soknadsfillager so that the files are removed from its database. Should soknadsarkiverer fail to perform any of its tasks, it will retry multiple times with increasing delay. If it is unable to archive after a certain amount of tries, the failing event will have to be manually inspected.
+Once there is an event on the Kafka topic, Soknadsarkiverer will pick it up. It will query Soknadsfillager for the files belonging to the metadata through a `GET` request. It will then send the documents and data to Joark through a `POST` request. If this succeeds, it will send a `DELETE` request to Soknadsfillager so that the files are removed from its database. Should Soknadsarkiverer fail to perform any of its tasks, it will retry multiple times with increasing delay. If it is unable to archive after a certain amount of tries, the failing event will have to be manually inspected.
 
-The three applications (soknadsmottaker, soknadsarkiverer and soknadsfillager) that take care of archiving an application to Joark are thus the core of the archiving system. In addition, although they do not take part in the archiving, there is an Admin App called soknadsadmins, that will visualise the flow through the system and display an overview of events. There are also end-to-end and load tests.
+The three applications (Soknadsmottaker, Soknadsarkiverer and Soknadsfillager) that take care of archiving an application to Joark are thus the core of the archiving system. In addition, although they do not take part in the archiving, there is an Admin App called soknadsadmins, that will visualise the flow through the system and display an overview of events. There are also end-to-end and load tests.
 
 There are four Kafka topics in use by the system. When calling Soknadsmottaker, it will generate a unique Key, which will be used to connect the various events on the different topics together.
 1. **Input topic**: Whenever Soknadsmottaker receives a `POST` request, it will put this data as an event on this topic. Soknadsarkiverer is the consumer. This is the communication channel between the two applications.
@@ -27,9 +27,9 @@ There are four Kafka topics in use by the system. When calling Soknadsmottaker, 
 The archival systems are spread over three applications and an additional three repos.
 
 Applications:
-* [soknadsfillager](https://github.com/navikt/soknadsfillager) - stores the users documents in a database for later retrieval.
-* [soknadsmottaker](https://github.com/navikt/soknadsmottaker) - puts events on a Kafka topic.
-* [soknadsarkiverer](https://github.com/navikt/soknadsarkiverer) - reads events from the Kafka topic, retrieves the files from soknadsfillager and sends it all to Joark.
+* [Soknadsfillager](https://github.com/navikt/soknadsfillager) - stores the users documents in a database for later retrieval.
+* [Soknadsmottaker](https://github.com/navikt/soknadsmottaker) - puts events on a Kafka topic.
+* [Soknadsarkiverer](https://github.com/navikt/soknadsarkiverer) - reads events from the Kafka topic, retrieves the files from Soknadsfillager and sends it all to Joark.
 
 Other repos:
 * [soknadarkiv-schema](https://github.com/navikt/soknadarkiv-schema) - Avro schema definitions for the Kafka messages.
@@ -37,4 +37,4 @@ Other repos:
 * [soknadsadmins](https://github.com/navikt/soknadsadmins) - Admin App that will visualise the flow through the system and display an overview of events. 
 
 ## Running locally
-The entire system can be run locally. The easiest way is to use Docker. Check out all the above mentioned repositories in the same directory and follow the instructions in each repository for how to build it. The entire system can then be started from the scripts in archiving-infrastructure. See its documentation for more details.
+The entire system can be run locally. The easiest way is to use Docker. Check out all the above mentioned repositories in the same directory and follow the instructions in each repository for how to build it. The entire system can then be started from the scripts in archiving-infrastructure. See [its documentation](https://github.com/navikt/archiving-infrastructure) for more details.
