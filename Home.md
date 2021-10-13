@@ -24,7 +24,7 @@ There are four Kafka topics in use by the system. When calling Soknadsmottaker, 
 ![UML diagram of the flow](https://raw.githubusercontent.com/navikt/archiving-infrastructure/master/docs/uml.png)
 
 ## Components and repos
-The archival systems are spread over three applications and an additional three repos.
+The archival systems are spread over three applications and an additional four repos.
 
 Applications:
 * [Soknadsfillager](https://github.com/navikt/soknadsfillager) - stores the users documents in a database for later retrieval.
@@ -35,6 +35,7 @@ Other repos:
 * [soknadarkiv-schema](https://github.com/navikt/soknadarkiv-schema) - Avro schema definitions for the Kafka messages.
 * [archiving-infrastructure](https://github.com/navikt/archiving-infrastructure) - scripts and Docker configuration to start all applications and their dependencies locally in Docker. Also contains end-to-end and load tests of the whole system, as well as a mock application that acts as a stand in for Joark, for use during testing.
 * [soknadsadmins](https://github.com/navikt/soknadsadmins) - Admin App that will visualise the flow through the system and display an overview of events. 
+* [arkiv-mock](https://github.com/navikt/arkiv-mock) - A mock of the archive (Joark), that is used by the end-to-end and load tests.
 
 ## Running locally
 The entire system can be run locally. The easiest way is to use Docker. Check out all the above mentioned repositories in the same directory and follow the instructions in each repository for how to build it. The entire system can then be started from the scripts in archiving-infrastructure. See [its documentation](https://github.com/navikt/archiving-infrastructure) for more details.
