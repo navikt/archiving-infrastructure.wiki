@@ -38,3 +38,23 @@ Other repos:
 
 ## Running locally
 The entire system can be run locally. The easiest way is to use Docker. Check out all the above mentioned repositories in the same directory and follow the instructions in each repository for how to build it. The entire system can then be started from the scripts in archiving-infrastructure. See [its documentation](https://github.com/navikt/archiving-infrastructure) for more details.
+
+## Configure topics in preprod and prod
+In order to define new or change a kafka topics run the command:
+* kubectl apply -f <topic-configuration-and-acl.json>
+
+PS. Note that it is NOT possible to change the number of partitions on an existing topic. 
+
+See https://github.com/navikt/soknadarkiv-schema/tree/main/topicconfig for examples of *_v2.json configuration files that can be used.
+
+In order to list configuration of an existing topic, e.g. privat-soknadinnsending-v2-dev:
+* kubectl describe topic privat-soknadinnsending-v2-dev -n team-soknad
+
+## Procedure for changing topic versions
+If it is neccessary to change topics used by soknadsmottaker/soknadsarkiverer, follow the these steps:
+1. Configure the new topics using the commands listed in previous chapter
+2. Update relevant topics in soknadsmottaker
+3. Observe using the logs that new applications are published to the new topic, and that soknadsarkiverer no longer receives applications on the old topic.
+4. Re-deploy soknadsarkiverer (still using the old topics) in order to check that all published applications are received and archived.
+5. Update soknadsarkiverer configuration with the new topics. Remember to update groupId to reflect the update.
+6 Deploy soknadsarkiverer and observe using the logs that applications published by soknadsmottaker on the new topic are received and archived. 
