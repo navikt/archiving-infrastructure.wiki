@@ -51,7 +51,7 @@ In order to list configuration of an existing topic, e.g. privat-soknadinnsendin
 * kubectl describe topic privat-soknadinnsending-v2-dev -n team-soknad
 
 ## Procedure for changing topic versions
-If it is neccessary to change topics used by soknadsmottaker/soknadsarkiverer, follow the these steps:
+If it is neccessary to change topics used by soknadsmottaker/soknadsarkiverer, follow these steps:
 1. Configure the new topics using the commands listed in previous chapter
 2. Update relevant topics in soknadsmottaker
 3. Observe using the logs that new applications are published to the new topic, and that soknadsarkiverer no longer receives applications on the old topic.
