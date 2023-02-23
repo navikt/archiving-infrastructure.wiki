@@ -57,4 +57,5 @@ If it is neccessary to change topics used by soknadsmottaker/soknadsarkiverer, f
 3. Observe using the logs that new applications are published to the new topic, and that soknadsarkiverer no longer receives applications on the old topic.
 4. Re-deploy soknadsarkiverer (still using the old topics) in order to check that all published applications are received and archived.
 5. Update soknadsarkiverer configuration with the new topics. Remember to update groupId to reflect the update.
+
 6 Deploy soknadsarkiverer and observe using the logs that applications published by soknadsmottaker on the new topic are received and archived. 
