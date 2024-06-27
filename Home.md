@@ -1,8 +1,8 @@
 # Archiving
 ## Background
-When a user applies for a benefit (_sender inn en søknad_), one or more documents are sent in to NAV. This text describes the archival systems responsible for taking the users documents and putting them in NAV's archive (**Joark**), where a case worker (_saksbehandler_) will pick it up.
+An user can submit information to NAV, e.g. in order to apply for a benefit (_sender inn en søknad_) or submit missing information to an previous sent in application or just a list of documents. Such a submission are sent in to NAV and archived before automatic or manual case managements. This text describes the services responsible for taking the users submissions and putting them in NAV's archive (**Joark**). 
 
-The responsibility for creating the documents itself is carried out by external systems. There are three archival systems that perform the task of archiving the documents in Joark: **Soknadsmottaker**, **Soknadsarkiverer** and **Soknadsfillager**.
+There are three archival systems that perform the task of archiving the documents in Joark: **Soknadsmottaker**, **Soknadsarkiverer** and **Innsending-api**.
 
 ![Diagram of the architecture](https://raw.githubusercontent.com/navikt/archiving-infrastructure/main/docs/arkivering.png)
 
