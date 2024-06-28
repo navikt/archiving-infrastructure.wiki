@@ -4,7 +4,7 @@ An user can submit information to NAV, e.g. in order to apply for a benefit (_se
 
 There are three services that perform the task of archiving the documents in Joark: **Soknadsmottaker**, **Soknadsarkiverer** and **Innsending-api**. The latter receives submission metadata and documents from the **FyllUt** and **Sendinn-frontend** services. Note that **Innsending-Api** in addition to what is shown in the diagram also has an external-api that currently is being used by **Sykepengesoknad-backend**. **Innsending-Api** stores metada and documents related to user submissions in its database.
 
-![Diagram of the architecture](https://raw.githubusercontent.com/navikt/archiving-infrastructure/main/docs/arkivering.png)
+<img width="935" alt="image" src="https://github.com/navikt/archiving-infrastructure/assets/50109859/84c46913-db14-4b6a-80f4-116a8d090241">
 
 ## Flow
 User documents are uploaded and stored in ** Innsending-api**'s database. When the user sends in the the submission, metadata (with user identification, tema, title and list of documentids) is sent to **Soknadsmottaker** which publish the submissions metadata on the Kafka topic called submission in the diagram. If the metadata is successfully published, **Innnsending-api** sends a done message to **Soknadsmottaker** in order to cancel the submission's user-notification. **Soknadsmottaker** publish the done message to the topcis called Utkast and Oppgave in the diagram. Note that the Utkast and Oppgave topics are not maintained by the fyllut-sendinn team and are marked by grey colours.
