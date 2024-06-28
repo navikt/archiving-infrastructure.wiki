@@ -26,7 +26,7 @@ There are four Kafka topics in use by the system when archiving submissions (mar
 3. **Metrics topic**: Both Soknadsarkiverer and Soknadsmottaker will publish metrics to this topic, with data of how long time operations take. It is used by the load tests, but it is not required for the archiving operation.
 4. **Message topic**: Soknadsarkiverer will publish events to this topic during processing, and end by either publish archiving success or failed status. Innsending-api subscribe to this topic and update the submission's database entry with archiving status.
 
-<img width="875" alt="image" src="https://github.com/navikt/archiving-infrastructure/assets/50109859/9d85ec25-1fdc-496a-aedc-ce74b7c3e311">
+<img width="875" alt="image" src="https://github.com/navikt/archiving-infrastructure/assets/50109859/f1d3986f-da0b-43bc-9dd6-1fa3839aa2a1">
 
 ## Components and repos
 The archival systems are spread over three services and an additional three repos.
