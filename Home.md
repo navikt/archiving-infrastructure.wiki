@@ -42,7 +42,7 @@ Other repos:
 * [arkiv-mock](https://github.com/navikt/arkiv-mock) - A mock of the archive (Joark), that is used by the end-to-end and load tests.
 
 ## Running locally
-The entire system can be run locally. The easiest way is to use Docker. Check out all the above mentioned repositories in the same directory and follow the instructions in each repository for how to build it. The entire system can then be started from the scripts in archiving-infrastructure. See [its documentation](https://github.com/navikt/archiving-infrastructure) for more details.
+The entire system can be run locally. However, as of summer 2024 **Innsending-api** is not part of the test suit, a test version of the deprecated soknadsfillager is used instead as a source for **Soknadsarkiverer** to fetch documents. The easiest way is to use Docker. Check out all the above mentioned repositories in the same directory and follow the instructions in each repository for how to build it. The entire system can then be started from the scripts in archiving-infrastructure. See [its documentation](https://github.com/navikt/archiving-infrastructure) for more details.
 
 ## Configure topics in preprod and prod
 In order to define new or change a kafka topics run the command:
